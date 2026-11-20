@@ -1,3 +1,3 @@
 export const resumeConfig = {
-  url: '/farizadam.pdf',
+  url: '/farizadamen.pdf',
 };
