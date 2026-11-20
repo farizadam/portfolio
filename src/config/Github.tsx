@@ -6,7 +6,7 @@
  */
 
 export const githubConfig = {
-  username: 'adamfariz',
+  username: 'farizadam',
   apiUrl: 'https://github-contributions-api.deno.dev',
 
   // Display settings
