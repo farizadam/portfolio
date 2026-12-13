@@ -21,7 +21,14 @@ function usePrefersReducedMotion() {
 /* Animated "code editor" texture drawn on a canvas                    */
 /* ------------------------------------------------------------------ */
 
-const CODE_COLORS = ['#f59e0b', '#60a5fa', '#a78bfa', '#34d399', '#f472b6', '#e5e5e5'];
+const CODE_COLORS = [
+  '#f59e0b',
+  '#60a5fa',
+  '#a78bfa',
+  '#34d399',
+  '#f472b6',
+  '#e5e5e5',
+];
 
 interface CodeLine {
   indent: number;
@@ -194,7 +201,14 @@ function useShadowTexture() {
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d')!;
-    const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    const g = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      0,
+      size / 2,
+      size / 2,
+      size / 2,
+    );
     g.addColorStop(0, 'rgba(0,0,0,1)');
     g.addColorStop(0.45, 'rgba(0,0,0,0.55)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -274,7 +288,11 @@ function Laptop({ animate, palette, accent }: LaptopProps) {
   });
 
   const body = (
-    <meshStandardMaterial color={palette.body} metalness={0.6} roughness={0.4} />
+    <meshStandardMaterial
+      color={palette.body}
+      metalness={0.6}
+      roughness={0.4}
+    />
   );
 
   return (
@@ -288,25 +306,41 @@ function Laptop({ animate, palette, accent }: LaptopProps) {
       {/* Keyboard well */}
       <mesh position={[0, T / 2 + 0.002, -0.12]}>
         <boxGeometry args={[W - 0.3, 0.004, 1.1]} />
-        <meshStandardMaterial color={palette.keyWell} metalness={0.3} roughness={0.8} />
+        <meshStandardMaterial
+          color={palette.keyWell}
+          metalness={0.3}
+          roughness={0.8}
+        />
       </mesh>
 
       {/* Keys */}
       <instancedMesh ref={keys} args={[undefined, undefined, 70]}>
         <boxGeometry args={[0.17, 0.03, 0.17]} />
-        <meshStandardMaterial color={palette.keys} metalness={0.2} roughness={0.7} />
+        <meshStandardMaterial
+          color={palette.keys}
+          metalness={0.2}
+          roughness={0.7}
+        />
       </instancedMesh>
 
       {/* Trackpad */}
       <mesh position={[0, T / 2 + 0.003, 0.62]}>
         <boxGeometry args={[1.0, 0.004, 0.62]} />
-        <meshStandardMaterial color={palette.trackpad} metalness={0.5} roughness={0.5} />
+        <meshStandardMaterial
+          color={palette.trackpad}
+          metalness={0.5}
+          roughness={0.5}
+        />
       </mesh>
 
       {/* Hinge */}
       <mesh position={[0, T / 2, -D / 2 + 0.05]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.05, 0.05, W - 0.5, 16]} />
-        <meshStandardMaterial color={palette.keyWell} metalness={0.8} roughness={0.3} />
+        <meshStandardMaterial
+          color={palette.keyWell}
+          metalness={0.8}
+          roughness={0.3}
+        />
       </mesh>
 
       {/* Lid, pivoting at the back edge */}
@@ -323,16 +357,31 @@ function Laptop({ animate, palette, accent }: LaptopProps) {
             <meshStandardMaterial color="#0a0a0d" roughness={0.6} />
           </mesh>
           {/* Screen */}
-          <mesh position={[0, -LID_T / 2 - 0.006, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <mesh
+            position={[0, -LID_T / 2 - 0.006, 0]}
+            rotation={[Math.PI / 2, 0, 0]}
+          >
             <planeGeometry args={[W - 0.32, LID_H - 0.32]} />
             <meshBasicMaterial map={screenTexture} toneMapped={false} />
           </mesh>
           {/* Screen glow */}
-          <pointLight position={[0, -0.5, 0.2]} intensity={1.2} distance={3.5} color={accent} />
+          <pointLight
+            position={[0, -0.5, 0.2]}
+            intensity={1.2}
+            distance={3.5}
+            color={accent}
+          />
           {/* Logo on the back of the lid */}
-          <mesh position={[0, LID_T / 2 + 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh
+            position={[0, LID_T / 2 + 0.002, 0]}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
             <circleGeometry args={[0.16, 32]} />
-            <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.6} />
+            <meshStandardMaterial
+              color={accent}
+              emissive={accent}
+              emissiveIntensity={0.6}
+            />
           </mesh>
         </group>
       </group>
@@ -362,8 +411,20 @@ export default function HeroScene() {
 
   const accent = '#f59e0b';
   const palette: Palette = isDark
-    ? { body: '#4b4b55', keys: '#2a2a32', keyWell: '#111114', trackpad: '#3a3a44', shadowOpacity: 0.55 }
-    : { body: '#c9cbd3', keys: '#3b3d47', keyWell: '#2a2b33', trackpad: '#b4b6bf', shadowOpacity: 0.28 };
+    ? {
+        body: '#4b4b55',
+        keys: '#2a2a32',
+        keyWell: '#111114',
+        trackpad: '#3a3a44',
+        shadowOpacity: 0.55,
+      }
+    : {
+        body: '#c9cbd3',
+        keys: '#3b3d47',
+        keyWell: '#2a2b33',
+        trackpad: '#b4b6bf',
+        shadowOpacity: 0.12,
+      };
 
   return (
     <Canvas
@@ -377,7 +438,11 @@ export default function HeroScene() {
     >
       <ambientLight intensity={isDark ? 1.1 : 1.4} />
       <directionalLight position={[4, 6, 5]} intensity={2.4} />
-      <directionalLight position={[-5, 3, -3]} intensity={0.9} color="#c7d2fe" />
+      <directionalLight
+        position={[-5, 3, -3]}
+        intensity={0.9}
+        color="#c7d2fe"
+      />
       <hemisphereLight args={['#ffffff', '#3f3f46', 0.6]} />
       <Laptop animate={!reduced} palette={palette} accent={accent} />
     </Canvas>

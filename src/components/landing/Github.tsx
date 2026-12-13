@@ -1,8 +1,8 @@
 'use client';
 
 import { githubConfig } from '@/config/Github';
-import Link from 'next/link';
 import { useTheme } from 'next-themes';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import Container from '../common/Container';
@@ -20,8 +20,8 @@ export default function Github() {
   const isDark = !mounted || resolvedTheme === 'dark';
 
   const graphUrl = isDark
-    ? "https://github-readme-activity-graph.vercel.app/graph?username=adamfariz&theme=tokyo-night&hide_border=true&bg_color=1a1b26&area=true&v=1"
-    : "https://github-readme-activity-graph.vercel.app/graph?username=adamfariz&theme=default&hide_border=true&bg_color=ffffff&area=true&v=1";
+    ? `https://ghchart.rshah.org/39d353/${githubConfig.username}`
+    : `https://ghchart.rshah.org/40c463/${githubConfig.username}`;
 
   return (
     <Container id="github" className="py-10 sm:py-14">
@@ -60,17 +60,17 @@ export default function Github() {
 
         {/* Content */}
         <div className="relative overflow-hidden">
-          <div className="relative flex min-h-[200px] items-center justify-center rounded-xl border border-border bg-card/50 p-6">
+          <div className="border-border bg-card/50 relative flex min-h-[200px] items-center justify-center rounded-xl border p-6">
             {mounted ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 alt="GitHub Activity Graph"
                 src={graphUrl}
                 width="100%"
-                className="max-w-full h-auto rounded-md"
+                className="h-auto max-w-full rounded-md"
               />
             ) : (
-              <div className="h-[200px] w-full animate-pulse rounded-md bg-muted"></div>
+              <div className="bg-muted h-[200px] w-full animate-pulse rounded-md"></div>
             )}
           </div>
         </div>
