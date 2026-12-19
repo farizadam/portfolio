@@ -36,26 +36,6 @@ export const projects: Project[] = [
     status: 'live',
   },
   {
-    title: 'Hssabati ERP',
-    category: 'Web App',
-    highlight:
-      'A full ERP platform covering sales, procurement, inventory, treasury, budgeting, and HR, built as sole developer.',
-    description:
-      'Quote-to-invoice workflows, transactional order confirmation with stock reservation and credit-limit control, executive financial dashboard, role-based access control with Clerk, PDF document generation, and an AI-assisted recruiting pipeline with CV parsing and candidate scoring. 70+ API endpoints and 30+ data models.',
-    image: '/project/erp.webp',
-    link: '#',
-    technologies: [
-      { name: 'Next.js', icon: <NextJs key="nextjs" /> },
-      { name: 'React', icon: <ReactIcon key="react" /> },
-      { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-      { name: 'PostgreSQL', icon: <PostgreSQL key="postgresql" /> },
-    ],
-    live: '#',
-    details: false,
-    projectDetailsPageSlug: '',
-    status: 'live',
-  },
-  {
     title: 'Atlas Marketplace',
     category: 'Web App',
     highlight:
@@ -77,17 +57,19 @@ export const projects: Project[] = [
     status: 'live',
   },
   {
-    title: 'WordPress & WooCommerce Websites',
+    title: 'Hssabati ERP',
     category: 'Web App',
     highlight:
-      'Built and launched multiple websites and online stores from scratch.',
+      'A full ERP platform covering sales, procurement, inventory, treasury, budgeting, and HR, built as sole developer.',
     description:
-      'Extended them with custom PHP/CSS, automating variable product synchronization across product lines, and eliminating catalog sync and media loading bottlenecks.',
-    image: '/project/ecommerce_ai.webp',
+      'Quote-to-invoice workflows, transactional order confirmation with stock reservation and credit-limit control, executive financial dashboard, role-based access control with Clerk, PDF document generation, and an AI-assisted recruiting pipeline with CV parsing and candidate scoring. 70+ API endpoints and 30+ data models.',
+    image: '/project/erp.webp',
     link: '#',
     technologies: [
-      { name: 'HTML5', icon: <Html key="html" /> },
-      { name: 'CSS3', icon: <CSS key="css" /> },
+      { name: 'Next.js', icon: <NextJs key="nextjs" /> },
+      { name: 'React', icon: <ReactIcon key="react" /> },
+      { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
+      { name: 'PostgreSQL', icon: <PostgreSQL key="postgresql" /> },
     ],
     live: '#',
     details: false,
@@ -113,6 +95,24 @@ export const projects: Project[] = [
     details: false,
     projectDetailsPageSlug: '',
     status: 'open-source',
+  },
+  {
+    title: 'WordPress & WooCommerce Websites',
+    category: 'Web App',
+    highlight:
+      'Built and launched multiple websites and online stores from scratch.',
+    description:
+      'Extended them with custom PHP/CSS, automating variable product synchronization across product lines, and eliminating catalog sync and media loading bottlenecks.',
+    image: '/project/ecommerce_ai.webp',
+    link: '#',
+    technologies: [
+      { name: 'HTML5', icon: <Html key="html" /> },
+      { name: 'CSS3', icon: <CSS key="css" /> },
+    ],
+    live: '#',
+    details: false,
+    projectDetailsPageSlug: '',
+    status: 'live',
   },
   {
     title: 'Airport Carpooling Platform',
