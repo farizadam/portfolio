@@ -31,29 +31,6 @@ interface ProjectCardProps {
   project: Project;
 }
 
-const STATUS_STYLES: Record<
-  Project['status'],
-  { label: string; className: string; dot: string }
-> = {
-  live: {
-    label: 'Live',
-    className:
-      'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-    dot: 'bg-emerald-500',
-  },
-  'open-source': {
-    label: 'Open source',
-    className: 'border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-400',
-    dot: 'bg-sky-500',
-  },
-  building: {
-    label: 'Building',
-    className:
-      'border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400',
-    dot: 'bg-amber-500',
-  },
-};
-
 export function ProjectCard({ project }: ProjectCardProps) {
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
   const [expanded, setExpanded] = useState<boolean>(false);
@@ -98,7 +75,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
       ? project.link
       : undefined;
   const hasDetails = project.details && Boolean(project.projectDetailsPageSlug);
-  const status = STATUS_STYLES[project.status] ?? STATUS_STYLES.building;
 
   const trackProject = (
     action: AnalyticsEventData['project_click']['action'],
@@ -296,15 +272,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </CardContent>
 
       {/* Card Footer */}
-      <CardFooter className="border-border flex items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-6">
-        {/* Status Indicator */}
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${status.className}`}
-        >
-          <span className={`size-1.5 rounded-full ${status.dot}`} aria-hidden />
-          {status.label}
-        </span>
-
+      <CardFooter className="border-border flex items-center justify-end gap-3 border-t px-5 py-3.5 sm:px-6">
         {/* Primary action */}
         {hasDetails ? (
           <Link
