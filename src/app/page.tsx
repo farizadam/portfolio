@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <>
       <Hero />
-      <Work />
       <Skills />
+      <Work />
       <Experience />
       <Education />
       <Github />

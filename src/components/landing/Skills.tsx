@@ -6,7 +6,7 @@ import SectionHeading from '../common/SectionHeading';
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-border bg-card/40 border-y">
+    <section id="skills" className="border-border bg-card/40 border-b">
       <Container className="py-12 sm:py-16">
         <SectionHeading subHeading="Stack" heading="What I work with" />
 
