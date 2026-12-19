@@ -14,6 +14,11 @@ export const heroConfig = {
   introFr: '',
   availability: 'Open to work & freelance',
   now: 'Learning systems programming, distributed systems & AI engineering.',
+  stats: [
+    { value: '70+', label: 'API endpoints shipped' },
+    { value: '~109k', label: 'Lines of code in production' },
+    { value: '4', label: 'Teams & clients worked with' },
+  ],
 };
 
 export const socialLinks = [

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import Container from '../common/Container';
+import SectionHeading from '../common/SectionHeading';
 import GithubIcon from '../svgs/Github';
 import { Button } from '../ui/button';
 
@@ -24,16 +25,18 @@ export default function Github() {
     : `https://ghchart.rshah.org/40c463/${githubConfig.username}`;
 
   return (
-    <Container id="github" className="py-10 sm:py-14">
-      <div className="space-y-6">
+    <Container id="github" className="py-12 sm:py-16">
+      <div className="flex flex-col gap-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-foreground text-2xl font-bold">
-              {githubConfig.title}
-            </h2>
-            <p className="text-muted-foreground text-sm">
-              <b>{githubConfig.username}</b>&apos;s {githubConfig.subtitle}
+            <SectionHeading
+              subHeading="Open Source"
+              heading="GitHub Activity"
+            />
+            <p className="text-muted-foreground mt-2 text-sm">
+              <b className="text-foreground/80">{githubConfig.username}</b>
+              &apos;s {githubConfig.subtitle}
             </p>
           </div>
           <Button
@@ -50,6 +53,8 @@ export default function Github() {
           >
             <Link
               href={`https://github.com/${githubConfig.username}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2"
             >
               <GithubIcon className="h-4 w-4" />
@@ -59,20 +64,19 @@ export default function Github() {
         </div>
 
         {/* Content */}
-        <div className="relative overflow-hidden">
-          <div className="border-border bg-card/50 relative flex min-h-[200px] items-center justify-center rounded-xl border p-6">
-            {mounted ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                alt="GitHub Activity Graph"
-                src={graphUrl}
-                width="100%"
-                className="h-auto max-w-full rounded-md"
-              />
-            ) : (
-              <div className="bg-muted h-[200px] w-full animate-pulse rounded-md"></div>
-            )}
-          </div>
+        <div className="border-border bg-card/50 relative flex min-h-[200px] items-center justify-center overflow-hidden rounded-xl border p-4 sm:p-6">
+          {mounted ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              alt="GitHub Activity Graph"
+              src={graphUrl}
+              width="100%"
+              loading="lazy"
+              className="h-auto max-w-full rounded-md"
+            />
+          ) : (
+            <div className="bg-muted h-[200px] w-full animate-pulse rounded-md" />
+          )}
         </div>
       </div>
     </Container>

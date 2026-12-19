@@ -12,16 +12,8 @@ import { Button } from '../ui/button';
 
 export default function Projects() {
   return (
-    <Container id="projects" className="py-10 sm:py-14">
-      <div className="flex items-end justify-between gap-4">
-        <SectionHeading subHeading="Featured" heading="Projects" />
-        <Link
-          href="/projects"
-          className="text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
-        >
-          View all
-        </Link>
-      </div>
+    <Container id="projects" className="py-12 sm:py-16">
+      <SectionHeading subHeading="Featured" heading="Projects" />
 
       <ProjectList className="mt-8" projects={projects.slice(0, 4)} />
 
@@ -35,7 +27,7 @@ export default function Projects() {
           }}
         >
           <Link href="/projects">
-            Show all projects
+            Show all {projects.length} projects
             <ArrowRight className="size-4" />
           </Link>
         </Button>

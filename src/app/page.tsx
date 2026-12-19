@@ -9,7 +9,7 @@ import React from 'react';
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
+    <>
       <Hero />
       <Work />
       <Skills />
@@ -17,6 +17,6 @@ export default function Page() {
       <Education />
       <Github />
       <Contact />
-    </main>
+    </>
   );
 }
