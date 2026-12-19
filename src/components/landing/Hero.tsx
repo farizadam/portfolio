@@ -21,7 +21,7 @@ export default function Hero() {
     location,
     availability,
     now,
-    stats,
+    focusAreas,
   } = heroConfig;
 
   return (
@@ -131,20 +131,23 @@ export default function Hero() {
               )}
             </div>
 
-            {/* Impact stats */}
-            {stats && stats.length > 0 && (
-              <dl className="border-border mt-8 grid max-w-lg grid-cols-3 gap-4 border-t pt-5">
-                {stats.map((stat) => (
-                  <div key={stat.label} className="flex flex-col-reverse">
-                    <dt className="text-muted-foreground mt-1 text-xs leading-snug">
-                      {stat.label}
-                    </dt>
-                    <dd className="text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">
-                      {stat.value}
-                    </dd>
-                  </div>
+            {/* Focus areas */}
+            {focusAreas && focusAreas.length > 0 && (
+              <ul className="border-border sm:divide-border mt-8 grid max-w-lg gap-3 border-t pt-5 text-sm sm:grid-cols-3 sm:gap-0 sm:divide-x">
+                {focusAreas.map((area) => (
+                  <li
+                    key={area.label}
+                    className="flex flex-wrap items-baseline gap-x-2 sm:block sm:px-4 sm:first:pl-0 sm:last:pr-0"
+                  >
+                    <p className="text-foreground/90 font-semibold">
+                      {area.label}
+                    </p>
+                    <p className="text-muted-foreground text-xs leading-relaxed sm:mt-1">
+                      {area.detail}
+                    </p>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             )}
           </div>
 
