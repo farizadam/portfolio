@@ -3,7 +3,12 @@
 import { useUmami } from '@/hooks/use-umami';
 import { cn } from '@/lib/utils';
 import { type Project } from '@/types/project';
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from 'motion/react';
 import { useDeferredValue, useMemo, useState } from 'react';
 
 import { ProjectCard } from './ProjectCard';
@@ -16,7 +21,13 @@ const ALL = 'All';
 
 function SearchIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75}>
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+    >
       <circle cx="11" cy="11" r="7" />
       <path strokeLinecap="round" d="m20 20-3.5-3.5" />
     </svg>
@@ -25,6 +36,7 @@ function SearchIcon({ className }: { className?: string }) {
 
 export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
   const { trackEvent } = useUmami();
+  const reducedMotion = useReducedMotion();
   const [category, setCategory] = useState<string>(ALL);
   const [tech, setTech] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -41,7 +53,11 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
 
   const technologies = useMemo(() => {
     const counts = new Map<string, number>();
-    projects.forEach((p) => p.technologies.forEach((t) => counts.set(t.name, (counts.get(t.name) ?? 0) + 1)));
+    projects.forEach((p) =>
+      p.technologies.forEach((t) =>
+        counts.set(t.name, (counts.get(t.name) ?? 0) + 1),
+      ),
+    );
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([name]) => name);
@@ -50,10 +66,16 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
     return projects.filter((p) => {
-      if (category !== ALL && (p.category ?? 'Other') !== category) return false;
+      if (category !== ALL && (p.category ?? 'Other') !== category)
+        return false;
       if (tech && !p.technologies.some((t) => t.name === tech)) return false;
       if (!q) return true;
-      const haystack = [p.title, p.description, p.highlight ?? '', ...p.technologies.map((t) => t.name)]
+      const haystack = [
+        p.title,
+        p.description,
+        p.highlight ?? '',
+        ...p.technologies.map((t) => t.name),
+      ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(q);
@@ -64,13 +86,27 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
 
   const selectCategory = (c: string) => {
     setCategory(c);
-    trackEvent({ name: 'button_click', data: { buttonId: 'project_filter_category', section: 'projects', action: c } });
+    trackEvent({
+      name: 'button_click',
+      data: {
+        buttonId: 'project_filter_category',
+        section: 'projects',
+        action: c,
+      },
+    });
   };
 
   const selectTech = (t: string) => {
     const next = tech === t ? null : t;
     setTech(next);
-    trackEvent({ name: 'button_click', data: { buttonId: 'project_filter_tech', section: 'projects', action: next ?? 'clear' } });
+    trackEvent({
+      name: 'button_click',
+      data: {
+        buttonId: 'project_filter_tech',
+        section: 'projects',
+        action: next ?? 'clear',
+      },
+    });
   };
 
   const clear = () => {
@@ -84,7 +120,11 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       {/* Controls */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <LayoutGroup id="project-categories">
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Project categories">
+          <div
+            className="flex flex-wrap gap-1.5"
+            role="tablist"
+            aria-label="Project categories"
+          >
             {categories.map(([name, count]) => {
               const active = category === name;
               return (
@@ -95,19 +135,32 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                   onClick={() => selectCategory(name)}
                   className={cn(
                     'relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
-                    active ? 'text-background' : 'text-muted-foreground hover:text-foreground',
+                    active
+                      ? 'text-background'
+                      : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="category-pill"
-                      className="absolute inset-0 rounded-full bg-foreground"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="bg-foreground absolute inset-0 rounded-full"
+                      transition={
+                        reducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 400, damping: 32 }
+                      }
                     />
                   )}
                   <span className="relative">
                     {name}
-                    <span className={cn('ml-1.5 text-xs', active ? 'text-background/70' : 'text-muted-foreground/70')}>
+                    <span
+                      className={cn(
+                        'ml-1.5 text-xs',
+                        active
+                          ? 'text-background/70'
+                          : 'text-muted-foreground/70',
+                      )}
+                    >
                       {count}
                     </span>
                   </span>
@@ -118,20 +171,20 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
         </LayoutGroup>
 
         <label className="relative block sm:w-64">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <SearchIcon className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects or stack"
-            className="h-9 w-full rounded-md border border-border bg-background pr-3 pl-9 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground/30 focus:ring-2 focus:ring-foreground/10"
+            className="border-border bg-background placeholder:text-muted-foreground/70 focus:border-foreground/30 focus:ring-foreground/10 h-9 w-full rounded-md border pr-3 pl-9 text-sm transition-colors outline-none focus:ring-2"
           />
         </label>
       </div>
 
       {/* Tech chips */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="text-muted-foreground mr-1 text-xs font-semibold tracking-wider uppercase">
           Stack
         </span>
         {technologies.map((name) => {
@@ -155,9 +208,10 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       </div>
 
       {/* Result line */}
-      <div className="mt-6 flex items-center justify-between text-sm text-muted-foreground">
+      <div className="text-muted-foreground mt-6 flex items-center justify-between text-sm">
         <p aria-live="polite">
-          Showing <b className="text-foreground">{filtered.length}</b> of {projects.length}
+          Showing <b className="text-foreground">{filtered.length}</b> of{' '}
+          {projects.length}
         </p>
         <AnimatePresence>
           {hasFilters && (
@@ -166,7 +220,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 8 }}
               onClick={clear}
-              className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
             >
               Clear filters
             </motion.button>
@@ -175,16 +229,34 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       </div>
 
       {/* Grid */}
-      <motion.div layout className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <motion.div
+        layout={!reducedMotion}
+        className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2"
+      >
         <AnimatePresence mode="popLayout">
           {filtered.map((project, i) => (
             <motion.div
               key={project.title}
-              layout
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              layout={!reducedMotion}
+              initial={
+                reducedMotion ? false : { opacity: 0, y: 24, scale: 0.97 }
+              }
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
-              transition={{ type: 'spring', stiffness: 260, damping: 26, delay: Math.min(i * 0.05, 0.3) }}
+              exit={
+                reducedMotion
+                  ? undefined
+                  : { opacity: 0, scale: 0.96, transition: { duration: 0.18 } }
+              }
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : {
+                      type: 'spring',
+                      stiffness: 260,
+                      damping: 26,
+                      delay: Math.min(i * 0.05, 0.3),
+                    }
+              }
             >
               <ProjectCard project={project} />
             </motion.div>
@@ -198,10 +270,14 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-4 rounded-2xl border border-dashed border-border px-6 py-14 text-center"
+            className="border-border mt-4 rounded-2xl border border-dashed px-6 py-14 text-center"
           >
-            <p className="text-base font-semibold">No projects match that filter.</p>
-            <p className="mt-1 text-sm text-muted-foreground">Try another category or clear the search.</p>
+            <p className="text-base font-semibold">
+              No projects match that filter.
+            </p>
+            <p className="text-muted-foreground mt-1 text-sm">
+              Try another category or clear the search.
+            </p>
             <button
               onClick={clear}
               className="mt-4 text-sm font-medium underline-offset-4 hover:underline"

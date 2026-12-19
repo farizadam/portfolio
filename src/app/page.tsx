@@ -9,14 +9,14 @@ import React from 'react';
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
+    <>
       <Hero />
-      <Work />
       <Skills />
+      <Work />
       <Experience />
       <Education />
       <Github />
       <Contact />
-    </main>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import Container from '@/components/common/Container';
+import PageHeader from '@/components/common/PageHeader';
 import { TrackedLink } from '@/components/common/TrackedLink';
 import CheckCircle from '@/components/svgs/CheckCircle';
-import { Separator } from '@/components/ui/separator';
 import { generateMetadata as getMetadata } from '@/config/Meta';
 import { settingsJson, steps } from '@/config/Setup';
 import { Download, ExternalLink, FileText } from 'lucide-react';
@@ -12,19 +12,14 @@ export const metadata: Metadata = getMetadata('/setup');
 
 export default function SetupPage() {
   return (
-    <Container className="py-8 md:py-16">
-      <div className="space-y-6 md:space-y-8">
+    <Container className="py-10 sm:py-14">
+      <div className="space-y-8 md:space-y-10">
         {/* Header */}
-        <div className="space-y-3 text-center md:space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
-            Setup
-          </h1>
-          <p className="text-muted-foreground mx-auto max-w-2xl px-4 text-base md:text-lg">
-            Complete guide to setting up VS Code with my preferred
-            configuration, extensions, and fonts.
-          </p>
-        </div>
-        <Separator />
+        <PageHeader
+          eyebrow="Resources"
+          title="Editor Setup"
+          description="Complete guide to setting up VS Code with my preferred configuration, extensions, and fonts."
+        />
 
         {/* Steps */}
         <div className="space-y-8 md:space-y-12">

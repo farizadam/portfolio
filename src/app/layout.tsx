@@ -24,13 +24,19 @@ export default function RootLayout({
           <JsonLd />
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
-            enableSystem={false}
+            defaultTheme="system"
+            enableSystem
             disableTransitionOnChange
           >
             <ReactLenis root>
+              <a
+                href="#main-content"
+                className="bg-primary text-primary-foreground sr-only z-50 rounded-md px-4 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+              >
+                Skip to content
+              </a>
               <Navbar />
-              {children}
+              <main id="main-content">{children}</main>
               <Footer />
               <UmamiAnalytics />
               <ClarityAnalytics />
