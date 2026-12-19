@@ -1,6 +1,7 @@
 'use client';
 
 import { heroConfig } from '@/config/Hero';
+import { MapPin } from 'lucide-react';
 import { Link } from 'next-view-transitions';
 import Image from 'next/image';
 
@@ -45,7 +46,7 @@ export default function Hero() {
                     alt={`${name} profile photo`}
                     width={120}
                     height={120}
-                    className="bg-background ring-background size-[72px] rounded-full object-cover ring-2 sm:size-24"
+                    className="bg-background ring-background size-20 rounded-full object-cover ring-2 sm:size-[88px]"
                     priority
                   />
                 </div>
@@ -55,14 +56,8 @@ export default function Hero() {
                 <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
                   {name}
                 </h1>
-                <p className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm sm:text-[15px]">
-                  <span className="text-foreground/85 font-medium">
-                    {title}
-                  </span>
-                  <span aria-hidden className="text-border">
-                    /
-                  </span>
-                  <span>{location}</span>
+                <p className="text-foreground/75 mt-1.5 text-sm font-medium sm:text-[15px]">
+                  {title}
                 </p>
               </div>
             </div>
@@ -122,6 +117,10 @@ export default function Hero() {
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
                 </span>
                 {availability}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin aria-hidden className="size-3.5" />
+                {location}
               </span>
               {now && (
                 <span>
