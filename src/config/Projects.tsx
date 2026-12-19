@@ -3,16 +3,38 @@ import ExpressJs from '@/components/technologies/ExpressJs';
 import Html from '@/components/technologies/Html';
 import JavaScript from '@/components/technologies/JavaScript';
 import MongoDB from '@/components/technologies/MongoDB';
+import Netlify from '@/components/technologies/Netlify';
 import NextJs from '@/components/technologies/NextJs';
 import NodeJs from '@/components/technologies/NodeJs';
 import PostgreSQL from '@/components/technologies/PostgreSQL';
 import Postman from '@/components/technologies/Postman';
+import Python from '@/components/technologies/Python';
 import ReactIcon from '@/components/technologies/ReactIcon';
 import TailwindCss from '@/components/technologies/TailwindCss';
 import TypeScript from '@/components/technologies/TypeScript';
 import { Project } from '@/types/project';
 
 export const projects: Project[] = [
+  {
+    title: 'Achno Waq3',
+    category: 'Web App',
+    highlight:
+      'Serverless live news map of Morocco tracking 25 cities in Arabic, French & English.',
+    description:
+      'A multi-threaded Python scraper aggregates 24 Moroccan RSS feeds via GitHub Actions, with accent- and Arabic-prefix-aware city matching, 9-topic classification, a rolling 30-day archive, and an interactive React 19 + Leaflet map with instant multilingual search and a mobile bottom-sheet feed.',
+    image: '/project/achno-waq3.webp',
+    link: 'https://achnowaq3.netlify.app/',
+    github: 'https://github.com/farizadam/Achno-Waq3',
+    technologies: [
+      { name: 'React', icon: <ReactIcon key="react" /> },
+      { name: 'Python', icon: <Python key="python" /> },
+      { name: 'Netlify', icon: <Netlify key="netlify" /> },
+    ],
+    live: 'https://achnowaq3.netlify.app/',
+    details: false,
+    projectDetailsPageSlug: '',
+    status: 'live',
+  },
   {
     title: 'Hssabati ERP',
     category: 'Web App',
