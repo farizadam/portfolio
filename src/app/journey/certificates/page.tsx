@@ -1,6 +1,6 @@
 import CertificatesGallery from '@/components/CertificatesGallery';
 import Container from '@/components/common/Container';
-import { Separator } from '@/components/ui/separator';
+import PageHeader from '@/components/common/PageHeader';
 import { certificates as configuredCertificates } from '@/config/Achievements';
 import { generateMetadata as getMetadata } from '@/config/Meta';
 import fs from 'fs';
@@ -56,37 +56,27 @@ export default function CertificatesPage() {
   const allCertificates = Array.from(map.values());
 
   return (
-    <Container className="py-16">
-      <div className="space-y-8">
-        <div className="space-y-4 text-center">
-          <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-            Certificates & Achievements
-          </h1>
-          <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-            A curated list of my certificates and notable achievements.
-          </p>
-        </div>
-        <Separator />
+    <Container className="py-10 sm:py-14">
+      <PageHeader
+        eyebrow="Journey"
+        title="Certificates & Achievements"
+        description="A curated list of my certificates and notable achievements."
+      />
 
-        {/* Certificates */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-semibold">
-              All Certificates
-              {allCertificates.length > 0 && (
-                <span className="text-muted-foreground ml-2 text-sm font-normal">
-                  ({allCertificates.length}{' '}
-                  {allCertificates.length === 1
-                    ? 'certificate'
-                    : 'certificates'}
-                  )
-                </span>
-              )}
-            </h2>
-          </div>
-
-          <CertificatesGallery certificates={allCertificates} />
+      <div className="mt-8 space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-semibold">
+            All Certificates
+            {allCertificates.length > 0 && (
+              <span className="text-muted-foreground ml-2 text-sm font-normal">
+                ({allCertificates.length}{' '}
+                {allCertificates.length === 1 ? 'certificate' : 'certificates'})
+              </span>
+            )}
+          </h2>
         </div>
+
+        <CertificatesGallery certificates={allCertificates} />
       </div>
     </Container>
   );

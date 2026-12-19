@@ -1,124 +1,83 @@
 import Container from '@/components/common/Container';
+import PageHeader from '@/components/common/PageHeader';
 import { TrackedLink } from '@/components/common/TrackedLink';
-import Monitor from '@/components/svgs/devices/Monitor';
-import { Separator } from '@/components/ui/separator';
 import { devices, software, webExtensions } from '@/config/Gears';
 import { generateMetadata as getMetadata } from '@/config/Meta';
-import { ArrowUpRight, Puzzle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Metadata } from 'next';
 import React from 'react';
 
 export const metadata: Metadata = getMetadata('/gears');
 
+const linkGroups = [
+  {
+    title: 'Web Extensions',
+    items: webExtensions,
+    location: 'gears_extensions',
+  },
+  { title: 'Software', items: software, location: 'gears_software' },
+];
+
 export default function GearsPage() {
   return (
-    <Container className="py-16">
-      <div className="space-y-8">
-        {/* Header */}
-        <div className="space-y-4 text-center">
-          <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-            Gears
-          </h1>
-          <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-            My gears and tools i use to get my work done.
-          </p>
-        </div>
-        <Separator />
+    <Container className="py-10 sm:py-14">
+      <PageHeader
+        eyebrow="Toolbox"
+        title="Gears"
+        description="The hardware, browser extensions, and software I use day to day to get work done."
+      />
 
+      <div className="mt-10 space-y-12">
         {/* Devices Section */}
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Devices</h2>
-          <div className="flex flex-col flex-wrap gap-4">
+        <section>
+          <h2 className="text-muted-foreground text-sm font-semibold tracking-[0.18em] uppercase">
+            Devices
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {devices.map((device) => (
-              <div key={device.name} className="flex items-center gap-4">
-                <div className="bg-muted flex items-center justify-center rounded-md border border-black/10 p-2 text-[#736F70] dark:border-white/10">
+              <li
+                key={device.name}
+                className="border-border bg-card/60 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm"
+              >
+                <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-lg">
                   {device.icon}
-                </div>
-                <div className="flex flex-col">
-                  <h3 className="text-secondary text-sm">{device.name}</h3>
-                </div>
-              </div>
+                </span>
+                <span className="text-foreground/85">{device.name}</span>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
 
-        {/* Web Extensions Section */}
-        <div className="space-y-4 pt-10">
-          <div className="flex items-center gap-4">
-            <div className="bg-muted flex items-center justify-center rounded-md border border-black/10 p-2 text-[#736F70] dark:border-white/10">
-              <Puzzle className="size-4" />
-            </div>
-            <h2 className="text-2xl font-semibold">Web Extensions</h2>
-          </div>
-          <div className="mt-8 flex flex-col flex-wrap gap-4">
-            {webExtensions.map((extension, index) => (
-              <div key={extension.name} className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="bg-muted flex items-center justify-center rounded-md border border-black/10 px-2 py-1 text-[#736F70] dark:border-white/10">
-                    <span className="text-secondary text-sm">{index + 1}</span>
-                  </div>
-                  <h3 className="text-secondary ml-4 flex items-center gap-1 text-sm">
-                    <TrackedLink
-                      target="_blank"
-                      href={extension.href}
-                      track={{
-                        name: 'external_link_click',
-                        data: {
-                          url: extension.href,
-                          text: extension.name,
-                          location: 'gears_extensions',
-                        },
-                      }}
-                    >
-                      {extension.name}
-                    </TrackedLink>
-                    <ArrowUpRight className="size-4" />
-                  </h3>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Software Section */}
-        <div className="space-y-4 pt-10">
-          <div className="flex items-center gap-4">
-            <div className="bg-muted flex items-center justify-center rounded-md border border-black/10 p-2 text-[#736F70] dark:border-white/10">
-              <Monitor className="size-4" />
-            </div>
-            <h2 className="text-2xl font-semibold">Software</h2>
-          </div>
-          <div className="mt-8 flex flex-col flex-wrap gap-4">
-            {software.map((app, index) => (
-              <div key={app.name} className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="bg-muted flex items-center justify-center rounded-md border border-black/10 px-2 py-1 text-[#736F70] dark:border-white/10">
-                    <span className="text-secondary text-sm">
-                      {(index + 1).toString()}
-                    </span>
-                  </div>
-                  <h3 className="text-secondary ml-4 flex items-center gap-1 text-sm">
-                    <TrackedLink
-                      target="_blank"
-                      href={app.href}
-                      track={{
-                        name: 'external_link_click',
-                        data: {
-                          url: app.href,
-                          text: app.name,
-                          location: 'gears_software',
-                        },
-                      }}
-                    >
-                      {app.name}
-                    </TrackedLink>
-                    <ArrowUpRight className="size-4" />
-                  </h3>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        {linkGroups.map((group) => (
+          <section key={group.title}>
+            <h2 className="text-muted-foreground text-sm font-semibold tracking-[0.18em] uppercase">
+              {group.title}
+            </h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li key={item.name}>
+                  <TrackedLink
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={item.href}
+                    className="tag-inner-shadow border-border bg-background text-foreground/85 hover:border-foreground/25 hover:text-foreground inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition-colors"
+                    track={{
+                      name: 'external_link_click',
+                      data: {
+                        url: item.href,
+                        text: item.name,
+                        location: group.location,
+                      },
+                    }}
+                  >
+                    {item.name}
+                    <ArrowUpRight className="text-muted-foreground size-3.5" />
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </Container>
   );

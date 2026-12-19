@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const live = projects.filter((p) => p.isWorking).length;
+  const live = projects.filter((p) => p.status === 'live').length;
 
   return (
     <Container className="py-10 sm:py-14">
@@ -30,7 +30,7 @@ export default function ProjectsPage() {
         title="Projects"
         description="Full stack products I have designed, built, and shipped. Filter by category or stack, or search for a keyword."
       >
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+        <div className="text-muted-foreground flex items-center gap-4 text-sm">
           <span>
             <b className="text-foreground">{projects.length}</b> projects
           </span>

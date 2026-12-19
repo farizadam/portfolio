@@ -9,7 +9,8 @@ export interface Project {
   live: string;
   details: boolean;
   projectDetailsPageSlug: string;
-  isWorking: boolean;
+  /** Real-world state of the project, shown as a badge on the card */
+  status: 'live' | 'open-source' | 'building';
   /** Short grouping label used by the projects page filter, e.g. "Web App" */
   category?: string;
   /** Optional one-line highlight shown on the card, e.g. "Stripe Connect payouts" */
