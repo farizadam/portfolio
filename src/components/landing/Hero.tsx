@@ -1,11 +1,12 @@
 'use client';
 
-import { heroConfig } from '@/config/Hero';
+import { heroConfig, socialLinks } from '@/config/Hero';
 import { MapPin } from 'lucide-react';
 import { Link } from 'next-view-transitions';
 import Image from 'next/image';
 
 import Container from '../common/Container';
+import { TrackedLink } from '../common/TrackedLink';
 import ArrowRight from '../svgs/ArrowRight';
 import CV from '../svgs/CV';
 import HeroVisual from '../three/HeroVisual';
@@ -62,8 +63,19 @@ export default function Hero() {
               </div>
             </div>
 
+            {/* Availability */}
+            <div className="mt-6">
+              <span className="text-foreground/80 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium">
+                <span className="relative flex size-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                </span>
+                {availability}
+              </span>
+            </div>
+
             {/* Headline and intro */}
-            <h2 className="mt-8 max-w-xl text-2xl leading-snug font-bold tracking-tight sm:text-[2.1rem] sm:leading-[1.15]">
+            <h2 className="mt-5 max-w-xl text-2xl leading-snug font-bold tracking-tight sm:text-[2.1rem] sm:leading-[1.15]">
               {headline}
             </h2>
             <p className="text-muted-foreground mt-4 max-w-xl text-[15px] leading-relaxed sm:text-lg sm:leading-relaxed">
@@ -107,17 +119,39 @@ export default function Hero() {
                   Resume
                 </Link>
               </Button>
+
+              {/* Social links */}
+              <div className="ml-1 flex items-center gap-1">
+                {socialLinks
+                  .filter((link) => link.name !== 'Email')
+                  .map((link) => {
+                    const isExternal = link.href.startsWith('http');
+                    return (
+                      <TrackedLink
+                        key={link.name}
+                        href={link.href}
+                        aria-label={link.name}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        className="text-muted-foreground hover:bg-accent hover:text-foreground border-border flex size-9 items-center justify-center rounded-lg border transition-colors"
+                        track={{
+                          name: 'external_link_click',
+                          data: {
+                            url: link.href,
+                            text: link.name,
+                            location: 'hero',
+                          },
+                        }}
+                      >
+                        <span className="block size-[18px]">{link.icon}</span>
+                      </TrackedLink>
+                    );
+                  })}
+              </div>
             </div>
 
-            {/* Status and "now" */}
-            <div className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <span className="text-foreground/80 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                </span>
-                {availability}
-              </span>
+            {/* Location and "now" */}
+            <div className="text-muted-foreground mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin aria-hidden className="size-3.5" />
                 {location}
@@ -132,18 +166,25 @@ export default function Hero() {
 
             {/* Focus areas */}
             {focusAreas && focusAreas.length > 0 && (
-              <ul className="border-border sm:divide-border mt-8 grid max-w-lg gap-3 border-t pt-5 text-sm sm:grid-cols-3 sm:gap-0 sm:divide-x">
+              <ul className="border-border mt-8 max-w-lg space-y-2.5 border-t pt-5">
                 {focusAreas.map((area) => (
                   <li
                     key={area.label}
-                    className="flex flex-wrap items-baseline gap-x-2 sm:block sm:px-4 sm:first:pl-0 sm:last:pr-0"
+                    className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3"
                   >
-                    <p className="text-foreground/90 font-semibold">
+                    <span className="text-muted-foreground w-30 shrink-0 text-[11px] font-semibold tracking-[0.14em] uppercase">
                       {area.label}
-                    </p>
-                    <p className="text-muted-foreground text-xs leading-relaxed sm:mt-1">
-                      {area.detail}
-                    </p>
+                    </span>
+                    <span className="flex flex-wrap gap-1.5">
+                      {area.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="tag-inner-shadow bg-background border-border text-foreground/85 rounded-md border px-2 py-0.5 text-xs font-medium"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </span>
                   </li>
                 ))}
               </ul>
