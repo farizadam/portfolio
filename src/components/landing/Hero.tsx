@@ -21,7 +21,6 @@ export default function Hero() {
     intro,
     introFr,
     location,
-    availability,
     now,
     focusAreas,
   } = heroConfig;
@@ -63,19 +62,8 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Availability */}
-            <div className="mt-6">
-              <span className="text-foreground/80 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium">
-                <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
-                </span>
-                {availability}
-              </span>
-            </div>
-
             {/* Headline and intro */}
-            <h2 className="mt-5 max-w-xl text-2xl leading-snug font-bold tracking-tight sm:text-[2.1rem] sm:leading-[1.15]">
+            <h2 className="mt-8 max-w-xl text-2xl leading-snug font-bold tracking-tight sm:text-[2.1rem] sm:leading-[1.15]">
               {headline}
             </h2>
             <p className="text-muted-foreground mt-4 max-w-xl text-[15px] leading-relaxed sm:text-lg sm:leading-relaxed">
