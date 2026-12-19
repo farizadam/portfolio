@@ -13,11 +13,13 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { useUmami } from '@/hooks/use-umami';
+import { cn } from '@/lib/utils';
 import type { AnalyticsEventData } from '@/types/analytics';
 import { type Project } from '@/types/project';
+import { ChevronDown } from 'lucide-react';
 import { Link } from 'next-view-transitions';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import ArrowRight from '../svgs/ArrowRight';
 import Github from '../svgs/Github';
@@ -54,12 +56,34 @@ const STATUS_STYLES: Record<
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
+  const [expanded, setExpanded] = useState<boolean>(false);
+  const [canExpand, setCanExpand] = useState<boolean>(false);
+  const descriptionRef = useRef<HTMLParagraphElement>(null);
   const { trackEvent } = useUmami();
 
   // Stable, human-readable id derived from the project's details route
   const projectId =
     project.projectDetailsPageSlug?.split('/').filter(Boolean).pop() ??
     project.title;
+  const descriptionId = `project-desc-${projectId
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')}`;
+
+  // Only offer the toggle when the clamped description actually overflows
+  useEffect(() => {
+    const el = descriptionRef.current;
+    if (!el || expanded) return;
+
+    const measure = () => {
+      setCanExpand(el.scrollHeight > el.clientHeight + 1);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => observer.disconnect();
+  }, [expanded, project.description]);
 
   const isRealUrl = (url?: string) => Boolean(url && url !== '#');
   const isGithubUrl = (url?: string) => /github\.com/i.test(url ?? '');
@@ -216,9 +240,35 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
 
           {/* Description */}
-          <p className="text-muted-foreground mt-2 line-clamp-2 text-sm leading-relaxed">
+          <p
+            ref={descriptionRef}
+            id={descriptionId}
+            className={cn(
+              'text-muted-foreground mt-2 text-sm leading-relaxed',
+              !expanded && 'line-clamp-2',
+            )}
+          >
             {project.description}
           </p>
+
+          {canExpand && (
+            <button
+              type="button"
+              onClick={() => setExpanded((open) => !open)}
+              aria-expanded={expanded}
+              aria-controls={descriptionId}
+              className="focus-visible:ring-ring mt-2 inline-flex w-fit items-center gap-1 rounded-md text-xs font-semibold text-amber-600 transition-colors hover:text-amber-700 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none dark:text-amber-400 dark:hover:text-amber-300"
+            >
+              {expanded ? 'Show less' : 'Read more'}
+              <ChevronDown
+                aria-hidden
+                className={cn(
+                  'size-3.5 transition-transform duration-200',
+                  expanded && 'rotate-180',
+                )}
+              />
+            </button>
+          )}
 
           {/* Technologies */}
           {project.technologies && project.technologies.length > 0 && (
