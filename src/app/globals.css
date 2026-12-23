@@ -266,3 +266,9 @@
 .prose h4 {
   font-size: calc(var(--blog-font-size) * 1.25);
 }
+
+/* Fix mobile/WebKit clipping: Tailwind v4 rounded-full can compile to an extreme
+   radius value (3.40282e38px) that fails to clip on some mobile browsers. */
+.rounded-full {
+  border-radius: 9999px;
+}
